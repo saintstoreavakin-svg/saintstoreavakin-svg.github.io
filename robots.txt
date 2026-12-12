@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saintstoreavakin-svg.github.io/sitemap.xml
+Sitemap: https://abaddonstoreavakin.github.io/sitemap.xml
