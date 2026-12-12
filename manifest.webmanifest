@@ -1,12 +1,9 @@
 {
-  "name": "Saint Store",
-  "short_name": "Saint Store",
-  "description": "Saint Store — chaves de avacoins e crowns para Avakin Life. Monte seu pedido e finalize pelo WhatsApp, pagando no Pix.",
-  "lang": "pt-BR",
+  "name": "Abaddon Store",
+  "short_name": "Abaddon Store",
   "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0d060a",
   "theme_color": "#7a1230",
   "icons": [
