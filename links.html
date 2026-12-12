@@ -126,6 +126,67 @@
       .pix-chip svg { width: 15px; height: 15px; flex: none; }
       .pix-chip b { color: #32bcad; font-weight: 700; }
 
+      .app-download {
+        width: 100%;
+        margin-top: 26px;
+        padding: 22px 20px 20px;
+        border-radius: var(--radius);
+        border: 1px solid var(--gold);
+        background: linear-gradient(165deg, rgba(143,18,46,.55), rgba(26,8,16,.96) 55%, rgba(16,5,10,.96));
+        box-shadow: 0 16px 34px rgba(0,0,0,.55), 0 0 0 4px rgba(207,161,79,.06);
+        text-align: center;
+      }
+      .app-download h2 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 1.32rem;
+        line-height: 1.3;
+        margin: 0;
+        color: var(--white);
+      }
+      .app-download .dl-text {
+        margin: 8px auto 0;
+        max-width: 36ch;
+        font-size: .95rem;
+        line-height: 1.55;
+        color: var(--gray);
+      }
+      .app-download .dl-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 16px;
+        min-height: 52px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+        color: #241203;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(0,0,0,.45);
+        transition: transform .18s ease, filter .18s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .app-download .dl-btn:hover, .app-download .dl-btn:focus-visible {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        outline: none;
+      }
+      .app-download .dl-btn:active { transform: translateY(0) scale(.99); }
+      .app-download .dl-btn svg { width: 20px; height: 20px; flex: none; }
+      .app-download .dl-note {
+        margin: 14px auto 0;
+        max-width: 42ch;
+        font-size: .8rem;
+        line-height: 1.5;
+        color: var(--gray-dim);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-download .dl-btn { transition: none; }
+      }
+
       nav.links {
         width: 100%;
         margin-top: 30px;
@@ -267,6 +328,141 @@
         .link-card { transition: none; }
       }
 
+      /* Animações: entradas suaves, brilho nos botões e destaque no download */
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(16px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .rise { animation: rise .7s cubic-bezier(.22,.61,.36,1) both; }
+      .rise.d1 { animation-delay: .05s; }
+      .rise.d2 { animation-delay: .13s; }
+      .rise.d3 { animation-delay: .21s; }
+      nav.links .link-card:nth-child(1) { animation-delay: .30s; }
+      nav.links .link-card:nth-child(2) { animation-delay: .38s; }
+      nav.links .link-card:nth-child(3) { animation-delay: .46s; }
+      nav.links .link-card:nth-child(4) { animation-delay: .54s; }
+      .divider, .socials, footer { animation: rise .7s cubic-bezier(.22,.61,.36,1) both; }
+      .divider { animation-delay: .62s; }
+      .socials { animation-delay: .68s; }
+      footer { animation-delay: .74s; }
+
+      @keyframes bg-drift {
+        from { transform: scale(1); }
+        to { transform: scale(1.07); }
+      }
+      .bg {
+        transform-origin: 50% 0;
+        animation: bg-drift 26s ease-in-out infinite alternate;
+      }
+
+      @keyframes avatar-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .avatar {
+        animation: rise .7s cubic-bezier(.22,.61,.36,1) both,
+                   avatar-float 5s ease-in-out 1s infinite;
+      }
+
+      @keyframes gold-shimmer {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      h1 .gold {
+        background: linear-gradient(100deg, var(--gold) 25%, #f3ddab 50%, var(--gold) 75%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        animation: gold-shimmer 5s ease-in-out infinite;
+      }
+
+      .pix-chip { transition: transform .2s ease, border-color .2s ease; }
+      .pix-chip:hover { transform: translateY(-1px); border-color: var(--gold); }
+
+      /* Brilho que atravessa o botão de baixar, com anel dourado pulsante */
+      @keyframes dl-glow {
+        0%, 100% { box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 0 rgba(207,161,79,.45); }
+        50% { box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 13px rgba(207,161,79,0); }
+      }
+      @keyframes dl-shine {
+        0% { transform: translateX(-180%) skewX(-18deg); }
+        38%, 100% { transform: translateX(220%) skewX(-18deg); }
+      }
+      .app-download .dl-btn {
+        position: relative;
+        overflow: hidden;
+        animation: dl-glow 2.4s ease-in-out infinite;
+      }
+      .app-download .dl-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+        transform: translateX(-180%) skewX(-18deg);
+        animation: dl-shine 3.4s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      /* Cards de link: brilho no hover, ícone e seta se mexendo de leve */
+      .link-card {
+        position: relative;
+        overflow: hidden;
+        transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+      }
+      .link-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 40%;
+        background: linear-gradient(90deg, transparent, rgba(227,192,124,.14), transparent);
+        transform: translateX(-180%) skewX(-18deg);
+        transition: transform .7s ease;
+        pointer-events: none;
+      }
+      .link-card:hover::after, .link-card:focus-visible::after {
+        transform: translateX(280%) skewX(-18deg);
+      }
+      .link-card:hover, .link-card:focus-visible {
+        box-shadow: 0 16px 32px rgba(0,0,0,.55), 0 0 0 1px rgba(207,161,79,.25);
+      }
+      .link-card .icon { transition: transform .25s ease, border-color .25s ease; }
+      .link-card:hover .icon, .link-card:focus-visible .icon {
+        transform: scale(1.07);
+        border-color: var(--gold);
+      }
+      .link-card .chev { transition: transform .25s ease, opacity .25s ease; }
+      .link-card:hover .chev, .link-card:focus-visible .chev {
+        transform: translateX(4px);
+        opacity: 1;
+      }
+
+      .socials a {
+        transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease;
+      }
+      .socials a:hover, .socials a:focus-visible {
+        transform: translateY(-2px);
+        background: rgba(26,8,16,.92);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg, .avatar, .rise, .divider, .socials, footer,
+        h1 .gold, .app-download .dl-btn, .app-download .dl-btn::after {
+          animation: none;
+        }
+        .link-card, .link-card .icon, .link-card .chev,
+        .socials a, .pix-chip, .app-download .dl-btn {
+          transition: none;
+        }
+        .link-card::after { display: none; }
+      }
+
       @media (min-width: 720px) {
         .wrap { padding-top: 64px; }
       }
@@ -288,6 +484,16 @@
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.7 21.3 12 12 21.3 2.7 12 12 2.7Z" stroke="#32bcad" stroke-width="1.8"/><path d="M8.2 12a3.8 3.8 0 0 1 5.4-3.5l2 2a3.8 3.8 0 0 1-5.4 3.5l-2-2Z" fill="#32bcad" opacity=".9"/></svg>
         Pagamento à vista no <b>Pix</b>
       </span>
+
+      <section class="app-download rise d3" aria-label="Baixar o app oficial da Abaddon Store">
+        <h2>📱 Baixe o app oficial da Abaddon Store</h2>
+        <p class="dl-text">A loja direto no seu celular: catálogo, preços e pedidos em um toque.</p>
+        <a class="dl-btn" href="https://saintstoreavakin-svg.github.io/Abaddon-Store.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          Baixar o app (Android)
+        </a>
+        <p class="dl-note">Arquivo APK oficial da loja, fora da Play Store. Ao instalar, permita 'instalar apps desconhecidos' se o Android pedir.</p>
+      </section>
 
       <nav class="links" aria-label="Links da Abaddon Store">
         <a class="link-card store rise d3" href="https://saintstoreavakin-svg.github.io/" target="_blank" rel="noopener">
